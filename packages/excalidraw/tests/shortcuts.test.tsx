@@ -110,8 +110,11 @@ describe("shortcuts", () => {
       ).find((row) => row.textContent?.includes(t("labels.toggleTheme")));
 
       expect(shortcutRow).toBeTruthy();
-      expect(shortcutRow!.textContent).toContain(
-        getShortcutFromShortcutName("toggleTheme"),
+      const kbdKeys = Array.from(shortcutRow!.querySelectorAll("kbd")).map(
+        (kbd) => kbd.textContent,
+      );
+      expect(kbdKeys).toEqual(
+        getShortcutFromShortcutName("toggleTheme").split("+"),
       );
     });
 

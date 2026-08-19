@@ -14,6 +14,7 @@ import type { ColorPaletteCustom } from "@excalidraw/common";
 
 import { useAtom } from "../../editor-jotai";
 import { t } from "../../i18n";
+import { randomColorIcon } from "../icons";
 
 import { CustomColorList } from "./CustomColorList";
 import PickerColorList from "./PickerColorList";
@@ -24,6 +25,7 @@ import {
   getColorNameAndShadeFromColor,
   getMostUsedCustomColors,
   isCustomColor,
+  pickRandomPaletteColor,
 } from "./colorPickerUtils";
 import { colorPickerKeyNavHandler } from "./keyboardNavHandlers";
 import { useColorPickerDnD } from "./topPicksDnD";
@@ -174,6 +176,34 @@ export const Picker = React.forwardRef(
           tabIndex={-1}
         >
           {title && <div className="color-picker__title">{title}</div>}
+
+          <button
+            type="button"
+            className="color-picker__random"
+            data-testid="color-picker-random"
+            onClick={() => {
+              const nextColor = pickRandomPaletteColor({
+                palette,
+                currentColor: color,
+                excludedColors,
+              });
+              if (!nextColor) {
+                return;
+              }
+
+              const nextColorObj = getColorNameAndShadeFromColor({
+                color: nextColor,
+                palette,
+              });
+              setActiveColorPickerSection(
+                nextColorObj?.shade != null ? "shades" : "baseColors",
+              );
+              onChange(nextColor);
+            }}
+          >
+            {randomColorIcon}
+            {t("colorPicker.random")}
+          </button>
 
           {!!customColors.length && (
             <div>

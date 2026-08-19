@@ -1,0 +1,10 @@
+{
+  "name": "Excalidraw",
+  "install": "yarn install --frozen-lockfile --network-timeout 600000",
+  "terminals": [
+    {
+      "name": "dev-server",
+      "command": "yarn start"
+    }
+  ]
+}

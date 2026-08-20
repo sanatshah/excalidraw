@@ -92,6 +92,11 @@ describe("shortcuts", () => {
       pressToggleTheme(editor);
       expect(h.state.theme).toBe(THEME.LIGHT);
       expect(editor.value).toBe("hello");
+
+      // Editing can remain active when properties UI moves focus elsewhere.
+      pressToggleTheme(document);
+      expect(h.state.editingTextElement?.id).toBe(text.id);
+      expect(h.state.theme).toBe(THEME.LIGHT);
     });
 
     it("lists the registered shortcut in the cheatsheet", async () => {

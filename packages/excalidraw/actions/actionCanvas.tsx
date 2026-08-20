@@ -6,6 +6,7 @@ import {
   ZOOM_STEP,
   CODES,
   KEYS,
+  isWritableElement,
 } from "@excalidraw/common";
 
 import { getNonDeletedElements } from "@excalidraw/element";
@@ -439,7 +440,10 @@ export const actionToggleTheme = register<AppState["theme"]>({
       captureUpdate: CaptureUpdateAction.EVENTUALLY,
     };
   },
-  keyTest: (event) =>
+  keyTest: (event, appState) =>
+    // Text editing can remain active after focus moves off the wysiwyg.
+    !appState.editingTextElement &&
+    !isWritableElement(event.target) &&
     !event[KEYS.CTRL_OR_CMD] &&
     event.altKey &&
     event.shiftKey &&

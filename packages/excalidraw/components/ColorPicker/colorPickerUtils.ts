@@ -92,6 +92,57 @@ export const getMostUsedCustomColors = (
     .slice(0, MAX_CUSTOM_COLORS_USED_IN_CANVAS);
 };
 
+/** Flatten unique palette swatches, preserving palette order. */
+export const getPaletteColors = (
+  palette: ColorPaletteCustom,
+  excludedColors?: readonly string[],
+): string[] => {
+  const colors: string[] = [];
+  const seen = new Set<string>();
+
+  for (const value of Object.values(palette)) {
+    const entries = Array.isArray(value) ? value : [value];
+    for (const color of entries) {
+      if (excludedColors?.includes(color) || seen.has(color)) {
+        continue;
+      }
+      seen.add(color);
+      colors.push(color);
+    }
+  }
+
+  return colors;
+};
+
+/**
+ * Pick a random color from the given palette (not an unbounded hex).
+ * Avoids re-selecting `currentColor` when another palette color is available.
+ */
+export const pickRandomPaletteColor = ({
+  palette,
+  currentColor,
+  excludedColors,
+  random = Math.random,
+}: {
+  palette: ColorPaletteCustom;
+  currentColor?: string | null;
+  excludedColors?: readonly string[];
+  random?: () => number;
+}): string | null => {
+  const colors = getPaletteColors(palette, excludedColors);
+  if (colors.length === 0) {
+    return null;
+  }
+
+  const candidates =
+    currentColor != null && colors.length > 1
+      ? colors.filter((color) => color !== currentColor)
+      : colors;
+
+  const pool = candidates.length > 0 ? candidates : colors;
+  return pool[Math.floor(random() * pool.length)] ?? null;
+};
+
 export type ActiveColorPickerSectionAtomType =
   | "custom"
   | "baseColors"

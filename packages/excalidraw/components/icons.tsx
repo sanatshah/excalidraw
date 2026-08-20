@@ -1976,6 +1976,19 @@ export const eyeDropperIcon = createIcon(
   tablerIconProps,
 );
 
+// tabler-icons: arrows-shuffle
+export const randomColorIcon = createIcon(
+  <g strokeWidth={1.5}>
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M18 4l3 3l-3 3" />
+    <path d="M18 20l3 -3l-3 -3" />
+    <path d="M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5" />
+    <path d="M21 7h-5a4.978 4.978 0 0 0 -2.833 .667" />
+    <path d="M9.833 14.333a4.984 4.984 0 0 1 -2.833 .667h-4" />
+  </g>,
+  tablerIconProps,
+);
+
 export const frameToolIcon = createIcon(
   <g strokeWidth={1.5}>
     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>

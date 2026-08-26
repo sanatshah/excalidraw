@@ -1,4 +1,5 @@
 import {
+  COLOR_PALETTE,
   isTransparent,
   MAX_CUSTOM_COLORS_USED_IN_CANVAS,
 } from "@excalidraw/common";
@@ -105,3 +106,43 @@ export type ColorPickerType =
   | "canvasBackground"
   | "elementBackground"
   | "elementStroke";
+
+const DEFAULT_RANDOM_EXCLUDED = new Set<string>([COLOR_PALETTE.transparent]);
+
+export const pickRandomPaletteColor = ({
+  palette,
+  currentColor,
+  exclude = DEFAULT_RANDOM_EXCLUDED,
+  excludedColors,
+}: {
+  palette: ColorPaletteCustom;
+  currentColor: string | null;
+  exclude?: ReadonlySet<string>;
+  excludedColors?: readonly string[];
+}): string | null => {
+  const candidates = [
+    ...new Set(
+      Object.values(palette)
+        .flat()
+        .filter(
+          (color) =>
+            !exclude.has(color) &&
+            !excludedColors?.includes(color) &&
+            !isTransparent(color),
+        ),
+    ),
+  ];
+
+  if (candidates.length === 0) {
+    return null;
+  }
+
+  const withoutCurrent =
+    currentColor != null
+      ? candidates.filter((color) => color !== currentColor)
+      : candidates;
+
+  const pool = withoutCurrent.length > 0 ? withoutCurrent : candidates;
+  const index = Math.floor(Math.random() * pool.length);
+  return pool[index] ?? null;
+};

@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useState } from "react";
+import React, { useCallback, useEffect, useImperativeHandle, useState } from "react";
 
 import { EVENT } from "@excalidraw/common";
 
@@ -14,6 +14,7 @@ import type { ColorPaletteCustom } from "@excalidraw/common";
 
 import { useAtom } from "../../editor-jotai";
 import { t } from "../../i18n";
+import { shuffleIcon } from "../icons";
 
 import { CustomColorList } from "./CustomColorList";
 import PickerColorList from "./PickerColorList";
@@ -24,6 +25,7 @@ import {
   getColorNameAndShadeFromColor,
   getMostUsedCustomColors,
   isCustomColor,
+  pickRandomPaletteColor,
 } from "./colorPickerUtils";
 import { colorPickerKeyNavHandler } from "./keyboardNavHandlers";
 import { useColorPickerDnD } from "./topPicksDnD";
@@ -144,6 +146,17 @@ export const Picker = React.forwardRef(
       pickerRef?.current?.focus();
     }, []);
 
+    const handleRandomColorClick = useCallback(() => {
+      const randomColor = pickRandomPaletteColor({
+        palette,
+        currentColor: color,
+        excludedColors,
+      });
+      if (randomColor) {
+        onChange(randomColor);
+      }
+    }, [color, excludedColors, onChange, palette]);
+
     return (
       <div role="dialog" aria-modal="true" aria-label={t("labels.colorPicker")}>
         <div
@@ -174,6 +187,19 @@ export const Picker = React.forwardRef(
           tabIndex={-1}
         >
           {title && <div className="color-picker__title">{title}</div>}
+
+          <div>
+            <button
+              type="button"
+              className="color-picker__random-button"
+              aria-label={t("colorPicker.random")}
+              data-testid="color-picker-random"
+              onClick={handleRandomColorClick}
+            >
+              {shuffleIcon}
+              <span>{t("colorPicker.random")}</span>
+            </button>
+          </div>
 
           {!!customColors.length && (
             <div>

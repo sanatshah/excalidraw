@@ -1976,6 +1976,17 @@ export const eyeDropperIcon = createIcon(
   tablerIconProps,
 );
 
+export const shuffleIcon = createIcon(
+  <g strokeWidth={1.25}>
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M16 3l4 4l-4 4" />
+    <path d="M4 7l16 0" />
+    <path d="M4 21l4 -4l-4 -4" />
+    <path d="M20 17l-16 0" />
+  </g>,
+  tablerIconProps,
+);
+
 export const frameToolIcon = createIcon(
   <g strokeWidth={1.5}>
     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>

@@ -13,6 +13,10 @@ Please add the latest change on the top under the correct section.
 
 ## Unreleased
 
+### Features
+
+- Color picker: added a **Random** control that selects a color from the current palette (not an unbounded hex) and applies it through the existing stroke/background `onChange` path, so the next drawn shape uses it.
+
 ## Excalidraw API
 
 ### Host-controlled active tool (2026-07-14) [#11665](https://github.com/excalidraw/excalidraw/pull/11665)
